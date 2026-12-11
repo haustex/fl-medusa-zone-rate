@@ -5,6 +5,17 @@ All notable changes to `medusa-fulfillment-zone-rate`. The format follows
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-11
+
+### Added
+
+- `medusa-fulfillment-zone-rate/rates`: an official entry point for the shipping price of one item without a cart
+  (product feeds, structured data, an estimate on the product page). `getItemRates(container, { item, country_code,
+  currency_code, locale })` returns the price per service and zone with the provinces each zone delivers to, the
+  chargeable kg and the delivery estimate; `itemRates(config, …)` does the same for a config you hold yourself.
+  Both call the calculator checkout uses, so the numbers cannot drift apart. Like checkout, an item without weight
+  or without one of its dimensions has no price (an empty list).
+
 ## [0.3.4] - 2026-11-12
 
 ### Fixed

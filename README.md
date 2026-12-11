@@ -252,6 +252,30 @@ use `destination: "country"`, or open an issue to add a province list.
 given there win over the variant's; missing or invalid ones fall through to the variant/product. The tracking
 snapshot (zone, chargeable kg) reads the same values.
 
+### Prices outside checkout
+
+For a product feed, structured data or an estimate on the product page you need the price of one item without a
+cart. Do not copy the formula; ask the plugin:
+
+```ts
+import { getItemRates } from "medusa-fulfillment-zone-rate/rates"
+
+// in a route, job or script of your Medusa application
+const rates = getItemRates(container, {
+  item: { weight: 900, length: 30, width: 20, height: 2 }, // the variant's values, or the product's
+  country_code: "id",
+  currency_code: "idr",
+  locale: "id",
+})
+// [{ service_id, service_name, zone_id, zone_name, provinces: ["ID-JK", …], country_code: "ID",
+//    chargeable_kg: 1, amount: 30000, currency_code: "IDR", estimate: { min: 2, max: 7, unit: "day" } }, …]
+```
+
+One entry per service and zone that delivers to the country; `provinces` is empty for a service priced by country.
+The numbers come from the same calculator as checkout (chargeable weight, `minimum_kg`, `minimum_charge`, the fixed
+exchange rate rounded up). An item checkout would refuse (no weight, or a missing dimension) gets no price: the
+list is empty. `itemRates(config, input)` takes the config object directly, for tests and scripts.
+
 ### Refusals
 
 | Reason | When |

@@ -1,6 +1,6 @@
 {
   "name": "medusa-fulfillment-zone-rate",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Calculated shipping for Medusa v2: rate per kg by destination zone on the chargeable weight (actual vs volumetric), with shipment tracking, tracking page and A6 labels — by Haus Kayu",
   "author": "Haus Kayu <dev@hauskayu.com> (https://hauskayu.com)",
   "license": "MIT",
