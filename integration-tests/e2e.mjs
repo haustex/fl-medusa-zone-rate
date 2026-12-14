@@ -228,6 +228,17 @@ async function checks(seed) {
     r.json
   )
 
+  // one unit of a variant without a cart: the amounts checkout charges for the same parcel (2 kg above)
+  r = await api("GET", `/store/zone-rate/item-rates?variant_id=${seed.variants.talenan},${seed.variants.mangkuk},variant_unknown&country_code=us&currency=usd`, { headers: store })
+  const perService = Object.fromEntries((r.json.rates?.[seed.variants.talenan] ?? []).map((x) => [x.service_id, x.amount]))
+  check("item rates: Air $156 + Sea $31 for one talenan, as at checkout", r.status === 200 && perService.air === 156 && perService.sea === 31 && Object.keys(perService).length === 2, r.json)
+  check("item rates: variant without dimensions and unknown id → no price", r.json.rates?.[seed.variants.mangkuk]?.length === 0 && r.json.rates?.variant_unknown?.length === 0, r.json)
+  r = await api("GET", `/store/zone-rate/item-rates?variant_id=${seed.variants.talenan}&country_code=id&currency=idr&lang=id`, { headers: store })
+  const idZones = r.json.rates?.[seed.variants.talenan] ?? []
+  check("item rates: Indonesia, one entry per zone with its provinces", idZones.length > 1 && idZones.every((x) => x.provinces.length > 0 && x.currency_code === "IDR" && x.amount > 0), r.json)
+  r = await api("GET", "/store/zone-rate/item-rates?country_code=us", { headers: store })
+  check("item rates: no variant_id → 400", r.status === 400, r.json)
+
   console.log("\nAdmin API")
   const auth = await api("POST", "/auth/user/emailpass", { body: ADMIN })
   const admin = { authorization: `Bearer ${auth.json.token}` }

@@ -5,6 +5,16 @@ All notable changes to `medusa-fulfillment-zone-rate`. The format follows
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-14
+
+### Added
+
+- `GET /store/zone-rate/item-rates?variant_id=a,b&country_code=us&currency=usd`: the shipping price of one unit of
+  each variant, per service and zone, for a storefront that publishes it outside checkout (structured data, an
+  estimate on the product page). Same numbers as `getItemRates`, so as checkout; the variant's weight and dimensions
+  are read as checkout reads them (product values when `product_fallback` is on). A variant without a price at
+  checkout, an unknown id or one of an unpublished product gets an empty list. Up to 100 variants per request.
+
 ## [0.3.5] - 2026-12-11
 
 ### Added

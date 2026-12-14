@@ -276,6 +276,17 @@ The numbers come from the same calculator as checkout (chargeable weight, `minim
 exchange rate rounded up). An item checkout would refuse (no weight, or a missing dimension) gets no price: the
 list is empty. `itemRates(config, input)` takes the config object directly, for tests and scripts.
 
+A storefront asks the Store API instead (publishable key, like every store route):
+
+```
+GET /store/zone-rate/item-rates?variant_id=variant_1,variant_2&country_code=us&currency=usd&lang=en
+→ { "rates": { "variant_1": [ { "service_id": "air", "amount": 72, "currency_code": "USD", … } ], "variant_2": [] } }
+```
+
+One unit of each variant (up to 100 per request), with the same entries as `getItemRates`. The weight and dimensions
+are the variant's, or the product's when `product_fallback` is on. A variant checkout would refuse, an unknown id and
+a variant of an unpublished product get an empty list.
+
 ### Refusals
 
 | Reason | When |
